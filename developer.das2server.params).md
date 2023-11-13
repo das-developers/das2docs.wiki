@@ -54,9 +54,14 @@ where all of *description*, *substitution_pattern*, and *value_constraint* are o
 
 3. **substitution_pattern** - The value to transmit if the parameter is used.  If the parameter
    carries a value, the actual value to transmit is represented by the at `@` character.  This 
-   field is optional if the **param_name** is the value to transmit.
+   field is optional if the **param_name** is the value to transmit. 
 
-4. **value_constraint** - 
+4. **value_constraint** - This field consists of two sub-sections:
+   > *constraint_type* **:** *constraint values*
+   There are two recognized constraint types:
+   * **set:** - Provides a set of whitespace separated values that may be transmitted as the value
+   * **range:** - Provides a continuous range of floating point values that are valid
+   This field is optional.
 
 ## Examples
 
