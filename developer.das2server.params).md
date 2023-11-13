@@ -40,6 +40,15 @@ will provide information to clients, via the DSDF endpoint, on the parameter val
 
 where all of *description*, *substitution_pattern*, and *value_constraint* are optional.
 
+3. And finally it is proposed that the option DSDF keyword:
+   ```
+   paramSep
+   ```
+   be understood by clients to provide the separator string used to denote multiple parameters.
+   In instances where `paramSep` is not supplied, the default separator for the HTTP GET 
+   parameter `params=` shall be a space, ` ` which is URL encoded as either `+` or `%20` at 
+   the client's preference.
+
 ## Sections
 
 1. **param_name** - The only required section is the *param_name* which shall not contains spaces
@@ -59,9 +68,19 @@ where all of *description*, *substitution_pattern*, and *value_constraint* are o
 4. **value_constraint** - This field consists of two sub-sections:
    > *constraint_type* **:** *constraint values*
    There are two recognized constraint types:
-   * **set:** - Provides a set of whitespace separated values that may be transmitted as the value
-   * **range:** - Provides a continuous range of floating point values that are valid
+   * **set:** - Provides a set of whitespace separated values that may be transmitted as the value.
+ 
+   * **range:** - Provides a continuous range of floating point values that are valid.  The ranges
+     of values are express in the form: 
+     ```minimum to maximum
+     ```
+     where the word `to` is a literal and minimum and maximum provide the minimum and maximum values
+     of a 1-dimensional range.
    This field is optional.
+
+## Transmitting multiple parameters
+Typically more then one parameter is transmitted to the server.  In this case, some field separator
+is needed 
 
 ## Examples
 
@@ -74,6 +93,17 @@ param_01 = 'fft_len | | --dftlen @'                         ; Case 2, without de
 
 param_02 = 'fft_len | Time points in each DFT | --dftlen @ | range: 128 to 6144'  ; Case 3 range
 
-param_00 = 'sensor | Output WBR data for sensor | @ | set: Bx By Bz Ex Eu Ev Ew' ; Case 3 enumeration
+param_00 = 'sensor | Output WBR data for sensor | @ | set: Bx By Bz Ex Eu Ev Ew'  ; Case 3 enumeration
 ```
 From the above, it follows that case 1 is just case 3 with an implied substitution pattern of `@` and an implied constraint of `set: Bx`
+
+## Relationship to GUI controls
+
+GUI controls naturally suggest themselves for the set above, but for completeness they are.
+* Flags: A reasonable GUI control would be a checkbox, one for each param
+* Values: A reasonable GUI control would be a text entry field
+* Values Constrained, set: A reasonable GUI control would be a drop list
+* Values Constrained, range: A reasonable GUI control would be a par of text entry fields.
+
+
+
