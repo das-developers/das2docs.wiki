@@ -40,6 +40,24 @@ will provide information to clients, via the DSDF endpoint, on the parameter val
 
 where all of *description*, *substitution_pattern*, and *value_constraint* are optional.
 
+### Sections
+
+1. **param_name** - The only required section is the *param_name* which shall not contains spaces
+   and must follow the regular expression:
+   ```regex
+   [a-zA-Z][0-9a-zA-Z_]*
+   ```
+2. **description** - A human readable description. This may be used by user interface tools
+   to provide simple labels for each parameter.  This field may contain any alphanum UTF-8 
+   characters as well as spaces and punctuation, excluding a pipe `|`.  This field is optional
+   but highly recommended.
+
+3. **substitution_pattern** - The value to transmit if the parameter is used.  If the parameter
+   carries a value, the actual value to transmit is represented by the at `@` character.  This 
+   field is optional if the **param_name** is the value to transmit.
+
+4. **value_constraint** - 
+
 ## Examples
 
 ```idl
