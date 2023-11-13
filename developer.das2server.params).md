@@ -40,7 +40,7 @@ will provide information to clients, via the DSDF endpoint, on the parameter val
 
 where all of *description*, *substitution_pattern*, and *value_constraint* are optional.
 
-### Sections
+## Sections
 
 1. **param_name** - The only required section is the *param_name* which shall not contains spaces
    and must follow the regular expression:
@@ -77,7 +77,3 @@ param_02 = 'fft_len | Time points in each DFT | --dftlen @ | range: 128 to 6144'
 param_00 = 'sensor | Output WBR data for sensor | @ | set: Bx By Bz Ex Eu Ev Ew' ; Case 3 enumeration
 ```
 From the above, it follows that case 1 is just case 3 with an implied substitution pattern of `@` and an implied constraint of `set: Bx`
-
-In the simple patterns above `@` is where you poke in the value. Of course regex is the way to go for programmer interfaces, but since DSDFs are for less technical users, avoiding regex seems a fit better to me.
-
-In general I'd avoid typing data, most non-programmers don't really distinguish between data types and data values.  For the *value_constraints* I'd vote that ranges are always floats (that the server may truncate to integers), and sets are always strings.
