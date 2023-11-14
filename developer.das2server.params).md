@@ -52,14 +52,16 @@ where all of *description*, *substitution_pattern*, and *value_constraint* are o
 ## Sections
 
 1. **param_name** - The only required section is the *param_name* which shall not contains spaces
-   and must follow the regular expression:
-   ```regex
-   [a-zA-Z][0-9a-zA-Z_]*
-   ```
+   and must consist of only the characters:
+   * a-z
+   * A-Z
+   * All integers
+   * The characters: `.`, `_`, `-`
+
 2. **description** - A human readable description. This may be used by user interface tools
-   to provide simple labels for each parameter.  This field may contain any alphanum UTF-8 
-   characters as well as spaces and punctuation, excluding a pipe `|`.  This field is optional
-   but highly recommended.
+   to provide simple labels for each parameter.  This field may contain any alpha-numeric
+   UTF-8 characters as well as spaces and punctuation, excluding a pipe `|`.  This field
+   is optional but highly recommended.
 
 3. **substitution_pattern** - The value to transmit if the parameter is used.  If the parameter
    carries a value, the actual value to transmit is represented by the at `@` character.  This 
@@ -131,13 +133,11 @@ params=--dftlen+6144;--window+hann;--median+3
 ```
 
 ## Limitations and expansion
-This proposal is a basic definition that relies on the user description field
-to explain to the user much of what is expected.  For example there is no place
-to put default values, other then the description.  As another example of a
-limitation, there is no where to list a set of flags as a single parameter, 
-for example:
-
-
+This proposal is a basic definition that allows for the construction of user-interface
+GUI forms and does not address data source APIs in general.  In this definition the
+user description field is left to explain to the user much of what is expected of 
+the user.  For example there is no place to put default values, other then the
+description.
 
 It is also understood that some parameter lists currently in use in the *das2*
 ecosystem can not be defined by this specification.  The use of additional sub
@@ -153,14 +153,15 @@ Also, the use of some other DSDF keyword instead of `param` and `paramSep` to
 convey parameters is not restricted, though it does not count towards das2/v2.3
 compliance.
 
-
 ## Relationship to GUI controls
 
-GUI controls naturally suggest themselves for the set above, but for completeness they are.
+GUI controls naturally suggest themselves for the set above, but for completeness they are
+listed below.
 * Flags: A reasonable GUI control would be a checkbox, one for each param
-* Values: A reasonable GUI control would be a text entry field
-* Values Constrained, set: A reasonable GUI control would be a drop list
-* Values Constrained, range: A reasonable GUI control would be a par of text entry fields.
+* Value: A reasonable GUI control would be a text entry field
+* Constrained Values, option: A reasonable GUI control would be a radio-button set.
+* Constrained Values, set: A reasonable GUI control would be multiple check boxes, one for each set value.
+* Values Constrained, range: A reasonable GUI control would be a pair of text entry fields.
 
 
 
