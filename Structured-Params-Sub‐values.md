@@ -141,7 +141,7 @@ param_01 = 'fft_len | | --dftlen @'                         ; Case 2, without de
 
 param_02 = 'fft_len | Time points in each DFT | --dftlen @ | range: 128 to 6144'  ; Case 3 range
 
-param_00 = 'sensor | Output WBR data for sensor | @ | flags: , Bx By Bz Ex Eu Ev Ew'  ; Case 3 enumeration
+param_00 = 'sensor | Output WBR data for sensor | @ | set: , Bx By Bz Ex Eu Ev Ew'  ; Case 3 enumeration
 
 paramSep = ';'
 ```
