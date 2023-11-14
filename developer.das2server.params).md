@@ -1,6 +1,9 @@
 # DSDF Enhancement Proposal, Structured Parameters
 
+## Context
+
 Traditionally the das2 API has been defined by 5 HTTP GET parameters:
+
 1. **server** Service Type
 2. **dataset** Dataset selection
 3. **start_time** Begin time coordinate to retrieve
@@ -9,47 +12,67 @@ Traditionally the das2 API has been defined by 5 HTTP GET parameters:
 6. **interval** Exact time interval for model based data output
 7. **params** A catch-all to pick up anything else
 
-The **params** value was typically passed through a shell injection attack checker and then forwarded on to the reader command line unaltered.  In the case that the shell injection attack check failed, the entire query is rejected.
+All HTTP GET parameter value pairs listed above have well defined values, except
+for **params**, which serves as a way to pass almost[1] arbitrary strings to readers.
+Traditionally most readers have not supported nor required extra configuration 
+data, though as readers become more sophisticated offering a variety of options,
+a simple "fill in the blank" style parameters field in das2 client programs such
+as Autoplot can prove daunting to end users.  In order to alleviate this problem 
+clients need to be able provide common GUI's controls for the sub-values of the
+**params** keyword.  This proposal provide a simple structure for DSDF authors
+and das2 client programs to communicate the formation of these GUIs and to 
+transmit the desired user selections back to a server.
 
-This is a proposal to optionally structure **params** values and to advertise that structure via the `server=dsdf` API endpoint.
+*1) das2 servers still check values to guard against shell injection attacks,
+other then these checks values have been pass through to readers unaltered. *
 
 ## Proposal
-In general, parameter handling is a sophisticated thing, but in order to support 90% or more of existing datasources a general solution is not required.  Most examples of current **params** values fall into three categories.
+In general, parameter handling is a sophisticated thing, and would required a 
+much more extensive parameter description paradigm than the one proposed below
+here.  For current server deployments the vast majority of sub-parameters fall
+into three categories.
 
-1. **Flags:** Parameter presence or absences triggers a reader option.
-2. **Values:** Parameter passes a value to the reader, typically via an expected string pattern.
-3. **Constrained Values:** Parameter passes a value to the reader and there are constraints on the substituted values.
+1. **Flags:** Sub-parameter presence or absences triggers a reader option.
 
-In general lists are handled in DSDF files as follows:
-```idl
+2. **Values:** Sub-parameter passes a value to the reader, typically via an
+   expected string pattern.
 
-listname_NN = value
-```
-Where listname is the name of the list, and NN is a value from 00 to 99.
+3. **Constrained Values:** Sub-parameter passes a value to the reader and there
+   are constraints on the substituted values.
 
-It is proposed that
-1. The listname:
-```
-param
-```
-will provide information to clients, via the DSDF endpoint, on the parameter values understood by the data source.
+This proposal covers only the case above, and for constrained values only a
+sub-set of all possible constraints are considered here.  
 
-2. Basic parameter values are composed of 4 parts, each separated via a pipe `|` character, since these are not allowed in das2 parameter values and will thus not conflict with value strings.  The general form is:
-   
->   *param_name* **|** *description* **|** *substitution_pattern*  **|** *value_constraint*
+New definitions for supporting structured sub-parameters are:
 
-where all of *description*, *substitution_pattern*, and *value_constraint* are optional.
-
-3. And finally it is proposed that the option DSDF keyword:
+1. The sub-parameter definition are provide in the DSDF query, aka:
    ```
+   ?server=dsdf&dataset=DATASET
+   ```
+   response as defined in section 2.3 of the (das2.2.2-ICD)[https://github.com/das-developers/das2docs/blob/master/das2.2.2-ICD/das2.2.2-ICD.pdf] vai the following keyword=value pair:
+   ```idl
+   param_NN = value
+   ```
+   Where *param* is the literal word param, and NN is an ASCII decimal value in the range 00 to 09.
+
+2. Since sub-parameters must be combined into a single value in an HTTP GET
+   query a field separator is needed.  Traditionally this has be any 
+   whitespace character.  However the DSDF response keyword:
+   ```idl
    paramSep
    ```
-   be understood by clients to provide the separator string used to denote multiple parameters.
-   In instances where `paramSep` is not supplied, the default separator for the HTTP GET 
-   parameter `params=` shall be a space, ` ` which is URL encoded as either `+` or `%20` at 
-   the client's preference.
+   may be used to specify an alternate string.
 
-## Value Sections in a DSDF
+3. Basic sub-parameter values in the DSDF response are composed of 4 parts,
+   each separated via a pipe `|` character.  Since pipes are not allowed in
+   reader command line values, this separator character will not conflict
+   with legal value strings.  The general form is:
+   
+   > *param_name* **|** *description* **|** *substitution_pattern*  **|** *value_constraint*
+
+   where all of *description*, *substitution_pattern*, and *value_constraint* are optional.
+
+## Sub-parameter value definitions in a DSDF response
 
 1. **param_name** - The only required section is the *param_name* which shall not contain spaces
    and must consist of only the characters:
@@ -73,21 +96,23 @@ where all of *description*, *substitution_pattern*, and *value_constraint* are o
    There are three recognized constraint types:
    * **option:** - Provides a set of whitespace separated values and *one* of which that
      may be transmitted as the value.
-   * **set:** - Provides a set of whitespace separated values any or all of which my
+   * **set:** - Provides a set of whitespace separated values *any or all* of which my
      my transmitted as the value.  The *first* element of the set is the flag separator
-     itself. 
+     itself.
    * **range:** - Provides a continuous range of floating point values that are valid.  The ranges
      of values are express in the form: 
      ```
      minimum to maximum
      ```
-     where the word `to` is a literal and minimum and maximum provide the minimum and maximum values
-     of a 1-dimensional range.
-   This field is optional.
+     where the word `to` is a literal and minimum and maximum provide the minimum
+     and maximum values of a 1-dimensional range.  This field is optional.
 
 ## DSDF Examples
 
-The following examples represent specifying these parameters in a DSDF file.
+Most data sources are defined by a simple file call a DSDF (DataSource/DataSet 
+Description Format).  DSDFs follow a limited set of the IDL language syntax,
+including it's line-continuation syntax.  The following examples demonstrate
+sub-parameter definitions in a DSDF file.
 
 ```idl
 param_00 = 'Bx'                                        ; Case 1, without description
@@ -142,7 +167,6 @@ params=slide2;Bx,By
 ```
 params=--dftlen+6144;--window+hann;--median+3
 ```
-
 ## Limitations and Expansions
 
 It is understood that this proposal is a basic definition for constructing 
@@ -183,3 +207,40 @@ know best their intended audience.
 According the das2 ICDs, the `params=` HTTP GET parameter is not required. That
 continues to be the case.  Thus all GUI controls would should start with empty 
 values, and none should required user input.
+
+## Error handling
+
+In cases where a `param_XX` description does not provide the information
+listed above, client programs should not attempt to create a complex GUI
+for the erroneous params.  Instead, a text display of the parameter information
+from the DSDF should be provided as a label, along with some token indicating
+the param is not well formed, and then a text box so that the param value
+may still be entered.  In these cases, a whitespace edge-striped version of
+the text from the box should be transmitted to the server as a sub-parameter.
+Only this text is transmitted and is not decorated with `name=` or any other
+text.   The following example demonstrates this.
+
+* The following sub-parameter description the DSDF response does not follow
+  this convention due to the parameter name starting with `+`, but users need
+  to interact with it somehow:
+  ```xml
+  [00]000088<stream>
+    <properties
+      ...
+      param_00="+5.0V | Toggle the +5 V input line"
+      ...
+    />
+  </stream>
+  ```
+* Here's a fall-back GUI Approximation:
+  ```
+   +5.0V | Toggle the +4 V input line*
+   +--------------------------------+
+   |                                |
+   +--------------------------------+
+
+   ... other GUI Form controls ...
+
+   *param description not well-formed, contact <tech.contact@university.edu>
+    for data source updates.
+   ```
