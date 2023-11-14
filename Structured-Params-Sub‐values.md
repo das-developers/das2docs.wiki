@@ -28,7 +28,7 @@ other then these checks values are passed through to readers unaltered.*
 
 ## Proposal
 In general, parameter value handling is a sophisticated thing, and would required
-a much more extensive value definition paradigm than the one proposed below
+a much more extensive value definition paradigm than the one proposed
 here.  Fortunately, for current server deployments the vast majority of sub-values
 fall into three categories.
 
@@ -49,7 +49,7 @@ The new definitions for supporting structured **params** sub-values are:
    ```
    ?server=dsdf&dataset=DATASET
    ```
-   response as defined in section 2.3 of the (das2.2.2-ICD)[https://github.com/das-developers/das2docs/blob/master/das2.2.2-ICD/das2.2.2-ICD.pdf].  In the DSDF query response they are identified
+   response as defined in section 2.3 of the [das2.2.2-ICD](https://github.com/das-developers/das2docs/blob/master/das2.2.2-ICD/das2.2.2-ICD.pdf).  In the DSDF query response they are identified
   via the keyword **param**, which may be a list if more then one sub-value is
   defined.
    ```xml
@@ -62,8 +62,9 @@ The new definitions for supporting structured **params** sub-values are:
      />
    </server>
    ```
-   Where *param* is the literal word param, and NN is an ASCII decimal
-   value in the range 00 to 09.
+   Here the keyword *param* follows the DSDF tradition of becoming a list 
+   if the keyword is followed by an underscore `_` and a 2-digit integer
+   in the range 00 to 09.
 
 2. Since sub-values must be combined into a single value when transmitted
    in an HTTP GET query, a field separator is needed.  Traditionally this
