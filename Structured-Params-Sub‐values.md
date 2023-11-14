@@ -232,7 +232,8 @@ following example demonstrates fall-back sub-value handling.
     />
   </stream>
   ```
-* Here's a possible fall-back GUI for this sub-value:
+* Here's a possible fall-back GUI for this sub-value, assuming the user typed
+  a value of `on`:
   ```
    Toggle the +5 V input line (default off)*
    +--------------------------------+
