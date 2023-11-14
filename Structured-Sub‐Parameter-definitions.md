@@ -183,12 +183,12 @@ is not constrained, though clients and servers are free to ignore fields beyond
 the first four.  
 
 Overall this specification leaves the user description field to do a fair bit of
-work.  It should explain the consequences of various input values and even define
+work.  It needs to explain the consequences of various input values and even define
 any defaults that exist if the parameter is not sent to the server at all.  Thus
 as an expansion, servers and clients could exchange structured description fields
-so long as these are human readable.
+so long as these are also human readable.
 
-Finally other keywords could be defined to carry additional structure parameter
+Finally other keywords could be defined to carry additional structured sub-parameter
 information, so long as a given das2 server and it's intended client understand
 the additional information and it does not conflict with this specification.
 
@@ -196,12 +196,12 @@ the additional information and it does not conflict with this specification.
 
 GUI controls naturally suggest themselves for the set above, but for completeness
 a reasonable set is suggested below.  These are only suggestions as clients 
-know best their intended audience.
+know best the needs of their intended audience.
 
 * **Flag Params:** A checkbox
 * **Value Params:** A text entry field
 * **Constrained Value Params, option:** A radio-button set with 'none' as one of the options.
-* **Constrained Value Params, set:** Multiple check boxes, one for each set value.
+* **Constrained Value Params, set:** Multiple check boxes, one for each value.
 * **Constrained Value Params, range:** A pair of text entry fields
 
 According the das2 ICDs, the `params=` HTTP GET parameter is not required. That
@@ -212,13 +212,13 @@ values, and none should required user input.
 
 In cases where a `param_XX` description does not provide the information
 listed above, client programs should not attempt to create a complex GUI
-for the erroneous params.  Instead, a text display of the parameter information
-from the DSDF should be provided as a label, along with some token indicating
-the param is not well formed, and then a text box so that the param value
-may still be entered.  In these cases, a whitespace edge-striped version of
-the text from the box should be transmitted to the server as a sub-parameter.
-Only this text is transmitted and is not decorated with `name=` or any other
-text.   The following example demonstrates this.
+for the erroneous params.  Instead, a text display of the sub-parameter
+information from the DSDF should be provided as a label, along with some
+indication the param is not well formed, and then a text box so that the
+sub-parameter value may still be entered.  In these cases, a whitespace
+stripped version of the text from the box should be transmitted to the server
+as a sub-parameter.  Only this text is transmitted and is not decorated with
+`name=` or any other text.   The following example demonstrates this.
 
 * The following sub-parameter description the DSDF response does not follow
   this convention due to the parameter name starting with `+`, but users need
@@ -236,11 +236,15 @@ text.   The following example demonstrates this.
   ```
    +5.0V | Toggle the +4 V input line*
    +--------------------------------+
-   |                                |
+   |+5.0V                           |
    +--------------------------------+
 
    ... other GUI Form controls ...
 
-   *param description not well-formed, contact <tech.contact@university.edu>
-    for data source updates.
+   *param description not well-formed, contact
+    <tech.contact@uni.edu> for data source updates.
    ```
+* and the following would be transmitted in the `server=dataset` query:
+  ```
+  params=%2b5.0V
+
