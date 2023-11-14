@@ -202,8 +202,8 @@ as clients know best the needs of their intended audience.
 * **Constrained Value Params, range:** A pair of text entry fields
 
 According the das2 ICDs, the `params=` HTTP GET parameter is not required. That
-continues to be the case.  Thus all GUI controls would should start with empty 
-values, and none should required user input.
+continues to be the case.  Thus all GUI controls would start with empty 
+values and must be returnable to empty values even after some value is selected.
 
 ## Error handling
 
