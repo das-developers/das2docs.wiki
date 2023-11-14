@@ -122,10 +122,10 @@ The sections of a sub-value definition are expanded below.
 
    * **range:** - Provides a continuous range of floating point values in the form: 
      ```
-     minimum to maximum
+     minimum maximum
      ```
-     where the word `to` is a literal and minimum and maximum provide the minimum
-     and maximum values of a 1-dimensional range.
+     which provides the minimum and maximum values of a 1-dimensional range.  It is
+     presumed that floating point values define ranges.
 
 ## DSDF examples
 
@@ -141,7 +141,7 @@ param_00 = 'Bx | Output only search coil X axis data'  ; Boolean flag with descr
 param_01 = 'fft_len | Time points in each DFT | --dftlen @'    ; User value without constraints
 param_01 = 'fft_len | | --dftlen @'                            ; Same, but no label
 param_01 = 'fft_len | Time points in each DFT | --dftlen @ '+$ ; now with a constraint
-           '| range: 128 to 6144'  
+           '| range: 128 6144'  
 
 param_02 = 'sensor | Output WBR data for sensor | @ '+$   ; Set of flags, with 
            '| set: , Bx By Bz Ex Eu Ev Ew'                ; sub-sub separator
@@ -162,7 +162,7 @@ param_00 = 'sensor | Output WBR data for sensor | @ | set: , Bx By Bz Ex Eu Ev E
 param_01 = 'fft_len | Time points in each DFT | --dftlen @ | range: 64 6144'
 
 param_02 = 'slide_denom | Denominator of the slide fraction. '+$
-           '2 = slide by 1/2, 4 = slide by 1/4, etc. | slide@ | range: 1 to 8'
+           '2 = slide by 1/2, 4 = slide by 1/4, etc. | slide@ | range: 1 8'
 
 param_03 = 'window | Window to apply to the waveforms, if any '+$
            '| --window @ | option: hann edge_cosine'
