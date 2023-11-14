@@ -209,7 +209,7 @@ values and must be returnable to empty values even after some value is selected.
 ## Error handling
 
 In cases where a `param_XX` definition does not comply with this specification,
-client programs should not attempt to create a complex GUI for the erroneous
+client programs should not attempt to create a complex GUI for erroneous
 sub-value definitions.  Instead the following will suffice: 
 
 1. a text display of the sub-value definition from the DSDF provided as a label
