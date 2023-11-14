@@ -125,7 +125,7 @@ The sections of a sub-value definition are expanded below.
      where the word `to` is a literal and minimum and maximum provide the minimum
      and maximum values of a 1-dimensional range. This field is optional.
 
-## DSDF Examples
+## DSDF examples
 
 Most data sources are defined by a simple file called a DSDF (DataSource/DataSet 
 Description Format).  DSDFs follow a limited set of the IDL language syntax,
