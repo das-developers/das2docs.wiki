@@ -212,9 +212,9 @@ In cases where a `param_XX` definition does not comply with this specification,
 client programs should not attempt to create a complex GUI for erroneous
 sub-value definitions.  Instead the following will suffice: 
 
-1. a text display of the sub-value definition from the DSDF provided as a label
-2. some indication the sub-value is not well defined
-3. a text box so that a sub-value may still be entered
+1. A text display of the sub-value definition from the DSDF provided as a label
+2. Some indication that the sub-value is not well defined
+3. A text box so that a sub-value may still be entered
 
 When the dataset query is issued, a white-space stripped version of the text from
 the box should be transmitted to the server as a sub-value.  Only this text is
@@ -267,7 +267,7 @@ additional sections in addition the four defined here:
 is permissible, though clients and servers are free to ignore sections beyond
 the first four.  
 
-Overall this specification leaves the user *description* field to do a fair bit of
+Overall this specification requires the user *description* field to do a fair bit of
 work.  It needs to explain the consequences of various input values and even define
 any defaults that exist if the sub-value is not sent to the server at all.  Thus
 as an expansion, servers and clients could exchange structured *description* fields
