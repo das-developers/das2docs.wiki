@@ -50,7 +50,7 @@ The new definitions for supporting structured **params** sub-values are:
    ?server=dsdf&dataset=DATASET
    ```
    response as defined in section 2.3 of the [das2.2.2-ICD](https://github.com/das-developers/das2docs/blob/master/das2.2.2-ICD/das2.2.2-ICD.pdf).  In the DSDF query response they are identified
-  via the keyword **param**, which may be a list if more then one sub-value is
+  via the keyword **param**, which may be a list keyword if more then one sub-value is
   defined.
    ```xml
    [00]NNNNNN<server>
