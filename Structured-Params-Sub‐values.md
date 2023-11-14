@@ -82,7 +82,7 @@ The new definitions for supporting structured **params** sub-values are:
 
    where all of *description*, *substitution_pattern*, and *value_constraint* are optional.
 
-## Sub-value section definition in a DSDF response
+## Sub-value description sections
 
 The sections of a sub-value definition are expanded below.
 
