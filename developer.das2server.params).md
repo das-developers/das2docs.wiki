@@ -49,9 +49,9 @@ where all of *description*, *substitution_pattern*, and *value_constraint* are o
    parameter `params=` shall be a space, ` ` which is URL encoded as either `+` or `%20` at 
    the client's preference.
 
-## Sections
+## Value Sections in a DSDF
 
-1. **param_name** - The only required section is the *param_name* which shall not contains spaces
+1. **param_name** - The only required section is the *param_name* which shall not contain spaces
    and must consist of only the characters:
    * a-z
    * A-Z
@@ -69,7 +69,8 @@ where all of *description*, *substitution_pattern*, and *value_constraint* are o
 
 4. **value_constraint** - This field consists of two sub-sections:
    > *constraint_type* **:** *constraint values*
-   There are two recognized constraint types:
+
+   There are three recognized constraint types:
    * **option:** - Provides a set of whitespace separated values and *one* of which that
      may be transmitted as the value.
    * **set:** - Provides a set of whitespace separated values any or all of which my
@@ -101,7 +102,6 @@ param_00 = 'sensor | Output WBR data for sensor | @ | flags: , Bx By Bz Ex Eu Ev
 
 paramSep = ';'
 ```
-From the above, it follows that case 1 is just case 3 with an implied substitution pattern of `@` and an implied constraint of `set: Bx`
 
 ## Transmission examples
 
