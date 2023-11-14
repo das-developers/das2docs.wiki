@@ -261,10 +261,10 @@ ecosystem can not be defined by this specification.
 
 Furthermore, like all das2 specifications, this proposal represents a minimal
 set of requirements.  Expansions are not restricted.  For example, the use of
-additional sub fields in addition the four defined here:
+additional sections in addition the four defined here:
 >   *param_name* **|** *description* **|** *substitution_pattern*  **|** *value_constraint*
 
-is permissible, though clients and servers are free to ignore fields beyond
+is permissible, though clients and servers are free to ignore sections beyond
 the first four.  
 
 Overall this specification leaves the user *description* field to do a fair bit of
