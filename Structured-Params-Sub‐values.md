@@ -180,11 +180,11 @@ example translations follow.
 ```
 params=attn_filter
 ```
-2. Specifying a 1/2 overlap PSD for the Bx and By sensors
+2. Example: Specifying a 1/2 overlap PSD for the Bx and By sensors
 ```
 params=slide2;Bx,By
 ```
-3. Specify that DFT's are length 6144 and that we want a Hann window and a median of 3 filter
+3. Example: Specify that DFT's are length 6144 and that we want a Hann window and a median of 3 filter
 ```
 params=--dftlen+6144;--window+hann;--median+3
 ```
