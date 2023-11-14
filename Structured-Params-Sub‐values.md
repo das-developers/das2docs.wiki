@@ -215,7 +215,7 @@ sub-value definitions.  Instead the following will suffice:
 2. some indication the sub-value is not well defined
 3. a text box so that a sub-value may still be entered
 
-When the dataset query is issue, a white-space stripped version of the text from
+When the dataset query is issued, a white-space stripped version of the text from
 the box should be transmitted to the server as a sub-value.  Only this text is
 transmitted and is not decorated with `param_name=` or any other text.   The
 following example demonstrates fall-back sub-value handling.
