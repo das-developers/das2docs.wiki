@@ -1,4 +1,4 @@
-# DSDF Enhancement Proposal, Structured Parameters
+*A DSDF Enhancement Proposal: Structured Parameters*
 
 ## Context
 
