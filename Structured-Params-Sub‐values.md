@@ -78,8 +78,9 @@ The new definitions for supporting structured **params** sub-values are:
    each separated via a pipe `|` character.  Since pipes are not allowed in
    reader command line values, this separator character will not conflict
    with legal value strings.  The general form is:
-   
-   > *param_name* **|** *description* **|** *substitution_pattern*  **|** *value_constraint*
+   ```
+   param_name | description | substitution_pattern | value_constraint
+   ```
 
    where all of *description*, *substitution_pattern*, and *value_constraint* are optional.
 
