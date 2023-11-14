@@ -125,9 +125,9 @@ paramSep = ';'
 ```
 params=slide2;Bx,By
 ```
-2. Specify that DFT's are length 6144 and that we want a Hann window
+2. Specify that DFT's are length 6144 and that we want a Hann window and a median of 3 filter
 ```
-params=--dftlen+6144;
+params=--dftlen+6144;--window+hann;--median+3
 ```
 
 ## Limitations and expansion
