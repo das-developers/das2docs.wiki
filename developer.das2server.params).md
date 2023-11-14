@@ -68,21 +68,23 @@ where all of *description*, *substitution_pattern*, and *value_constraint* are o
 4. **value_constraint** - This field consists of two sub-sections:
    > *constraint_type* **:** *constraint values*
    There are two recognized constraint types:
-   * **set:** - Provides a set of whitespace separated values that may be transmitted as the value.
- 
+   * **option:** - Provides a set of whitespace separated values and *one* of which that
+     may be transmitted as the value.
+   * **set:** - Provides a set of whitespace separated values any or all of which my
+     my transmitted as the value.  The *first* element of the set is the flag separator
+     itself. 
    * **range:** - Provides a continuous range of floating point values that are valid.  The ranges
      of values are express in the form: 
-     ```minimum to maximum
+     ```
+     minimum to maximum
      ```
      where the word `to` is a literal and minimum and maximum provide the minimum and maximum values
      of a 1-dimensional range.
    This field is optional.
 
-## Transmitting multiple parameters
-Typically more then one parameter is transmitted to the server.  In this case, some field separator
-is needed 
+## DSDF Examples
 
-## Examples
+The following examples represent specifying these parameters in a DSDF file.
 
 ```idl
 param_00 = 'Bx'                                        ; Case 1, without description
@@ -93,9 +95,64 @@ param_01 = 'fft_len | | --dftlen @'                         ; Case 2, without de
 
 param_02 = 'fft_len | Time points in each DFT | --dftlen @ | range: 128 to 6144'  ; Case 3 range
 
-param_00 = 'sensor | Output WBR data for sensor | @ | set: Bx By Bz Ex Eu Ev Ew'  ; Case 3 enumeration
+param_00 = 'sensor | Output WBR data for sensor | @ | flags: , Bx By Bz Ex Eu Ev Ew'  ; Case 3 enumeration
+
+paramSep = ';'
 ```
 From the above, it follows that case 1 is just case 3 with an implied substitution pattern of `@` and an implied constraint of `set: Bx`
+
+## Transmission examples
+
+The following represents transmitting structured parameters as part of the HTTP GET request from
+the DSDF snippet:
+```idl
+param_00 = 'sensor | Output WBR data for sensor | @ | set: , Bx By Bz Ex Eu Ev Ew'
+
+param_01 = 'fft_len | Time points in each DFT | --dftlen @ | range: 64 6144'
+
+param_02 = 'slide_denom | Denominator of the slide fraction. '+$
+           '2 = slide by 1/2, 4 = slide by 1/4, etc. | slide@ | range: 1 to 8'
+
+param_02 = 'window | Window to apply to the waveforms, if any '+$
+           '| --window @ | set: hann edge_cosine'
+
+param_03 = 'median_filter | Take the median value of each set of N '+$
+           'points prior to the FFT | --median @ | option: 3 5'
+
+paramSep = ';'
+```
+1. Specifying a 1/2 overlap PSD for the Bx and By sensors
+```
+params=slide2;Bx,By
+```
+2. Specify that DFT's are length 6144 and that we want a Hann window
+```
+params=--dftlen+6144;
+```
+
+## Limitations and expansion
+This proposal is a basic definition that relies on the user description field
+to explain to the user much of what is expected.  For example there is no place
+to put default values, other then the description.  As another example of a
+limitation, there is no where to list a set of flags as a single parameter, 
+for example:
+
+
+
+It is also understood that some parameter lists currently in use in the *das2*
+ecosystem can not be defined by this specification.  The use of additional sub
+fields in addition to:
+>   *param_name* **|** *description* **|** *substitution_pattern*  **|** *value_constraint*
+
+is not constrained by this specification.  So long as both a particular *das2*
+server and an particular *das2* client understand expanded fields they are of course
+free to employ them.  Though in general servers and clients need not understand any
+expanded field sets in order to claim das2/v2.3 compliance.
+
+Also, the use of some other DSDF keyword instead of `param` and `paramSep` to 
+convey parameters is not restricted, though it does not count towards das2/v2.3
+compliance.
+
 
 ## Relationship to GUI controls
 
