@@ -28,7 +28,7 @@ other then these checks values have been pass through to readers unaltered. *
 
 ## Proposal
 In general, parameter value handling is a sophisticated thing, and would required
-a much more extensive value description paradigm than the one proposed below
+a much more extensive value definition paradigm than the one proposed below
 here.  Fortunately, for current server deployments the vast majority of sub-values
 fall into three categories.
 
@@ -82,7 +82,7 @@ The new definitions for supporting structured **params** sub-values are:
 
    where all of *description*, *substitution_pattern*, and *value_constraint* are optional.
 
-## Sub-value description sections
+## Sub-value definition sections
 
 The sections of a sub-value definition are expanded below.
 
@@ -93,11 +93,11 @@ The sections of a sub-value definition are expanded below.
    * All integers
    * The characters: `.`, `_`, `-`, `+`, `:`
 
-2. **description** - A human readable description. This provides a label for end user
-   interfaces.  This field may contain most any alpha-numeric, or symbol UTF-8
-   characters as well as spaces and punctuation, but not a pipe `|`.  This field
-   is optional but highly recommended.  Two pipe characters `| |` with no
-   intervening white-space text may be used to skip the description, though this
+2. **description** - A human readable label for user interfaces.  This field
+   may contain most any alpha-numeric, or symbol UTF-8 characters as well as
+   spaces and punctuation, but not a pipe `|`.  Use of this field is optional
+   but highly recommended.  Two pipe characters `| |` with no intervening
+   non-white-space text may be used to skip the description, though this
    is not recommended.
 
 3. **substitution_pattern** - The text to transmit if the sub-value is used.
@@ -105,25 +105,25 @@ The sections of a sub-value definition are expanded below.
    represented by the at `@` character.  This field is optional.  If not 
    provided, the **param_name** is transmitted as the sub-value.
 
-4. **value_constraint** - This field consists of two sub-sections:
+4. **value_constraint** - This optional field consists of two sub-sections:
    > *constraint_type* **:** *constraint values*
 
    There are three recognized constraint types:
 
-   * **option:** - Provides a set of white-space separated values and *one* of which that
+   * **option:** - Provides a set of white-space separated values any *one* of which
      may be transmitted as the value.
 
    * **set:** - Provides a set of white-space separated values *any or all* of which my
      my transmitted as the value.  The *first* element of the set is the flag separator
-     itself.
+     itself.  The flag separator can not be a space, and must not conflict with the
+     value of the `paramSep` keyword in the DSDF response.
 
-   * **range:** - Provides a continuous range of floating point values that are valid.  The ranges
-     of values are express in the form: 
+   * **range:** - Provides a continuous range of floating point values in the form: 
      ```
      minimum to maximum
      ```
      where the word `to` is a literal and minimum and maximum provide the minimum
-     and maximum values of a 1-dimensional range. This field is optional.
+     and maximum values of a 1-dimensional range.
 
 ## DSDF examples
 
@@ -204,7 +204,7 @@ the first four.
 Overall this specification leaves the user *description* field to do a fair bit of
 work.  It needs to explain the consequences of various input values and even define
 any defaults that exist if the parameter is not sent to the server at all.  Thus
-as an expansion, servers and clients could exchange structured description fields
+as an expansion, servers and clients could exchange structured *description* fields
 so long as these are also human readable.
 
 Finally other keywords could be defined to carry additional structured sub-value
@@ -229,7 +229,7 @@ values, and none should required user input.
 
 ## Error handling
 
-In cases where a `param_XX` description does not comply with this specification,
+In cases where a `param_XX` definition does not comply with this specification,
 client programs should not attempt to create a complex GUI for the erroneous
 sub-value definition.  Instead the following will suffice: 
 
@@ -237,12 +237,12 @@ sub-value definition.  Instead the following will suffice:
 2. some indication the sub-value is not well defined
 3. a text box so that a sub-value may still be entered
 
-When the dataset query is issue, a whitespace stripped version of the text from
+When the dataset query is issue, a white-space stripped version of the text from
 the box should be transmitted to the server as a sub-value.  Only this text is
 transmitted and is not decorated with `param_name=` or any other text.   The
 following example demonstrates fall-back sub-value handling.
 
-* The sub-value description below dose not follow this specification because
+* The sub-value definition below does not follow this specification because
   the param_name field contains intermediate spaces.
   ```xml
   [00]000088<stream>
@@ -253,7 +253,7 @@ following example demonstrates fall-back sub-value handling.
     />
   </stream>
   ```
-* Here's a fall-back GUI Approximation:
+* Here's a possible fall-back GUI for this sub-value:
   ```
    Toggle the +4 V input line (default off)*
    +--------------------------------+
@@ -262,7 +262,7 @@ following example demonstrates fall-back sub-value handling.
 
    ... other GUI Form controls ...
 
-   *This parameter description not well-formed, contact
+   *This parameter definition not well-formed, contact
     <tech.contact@uni.edu> for data source updates.
    ```
 * and the following would be transmitted in the `server=dataset` query:
