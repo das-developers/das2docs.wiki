@@ -105,8 +105,11 @@ From the above, it follows that case 1 is just case 3 with an implied substituti
 
 ## Transmission examples
 
-The following represents transmitting structured parameters as part of the HTTP GET request from
-the DSDF snippet:
+In order to fit into the existing das2 API, all optional parameters must be transmitted as
+a value of the single HTTP GET parameter: `params`.  Such complicated values are often 
+better understood via examples. 
+
+In the transmission examples below, the parameters are defined by these DSDF entries.
 ```idl
 param_00 = 'sensor | Output WBR data for sensor | @ | set: , Bx By Bz Ex Eu Ev Ew'
 
@@ -115,53 +118,68 @@ param_01 = 'fft_len | Time points in each DFT | --dftlen @ | range: 64 6144'
 param_02 = 'slide_denom | Denominator of the slide fraction. '+$
            '2 = slide by 1/2, 4 = slide by 1/4, etc. | slide@ | range: 1 to 8'
 
-param_02 = 'window | Window to apply to the waveforms, if any '+$
-           '| --window @ | set: hann edge_cosine'
+param_03 = 'window | Window to apply to the waveforms, if any '+$
+           '| --window @ | option: hann edge_cosine'
 
-param_03 = 'median_filter | Take the median value of each set of N '+$
+param_04 = 'median_filter | Take the median value of each set of N '+$
            'points prior to the FFT | --median @ | option: 3 5'
+
+param_05 = 'attn_filter | Drop data points collected immediately after'+$
+           ' a pre-amp attenuator range change'
 
 paramSep = ';'
 ```
-1. Specifying a 1/2 overlap PSD for the Bx and By sensors
+
+1. Drop data collected after an attenuator setting change.
+```
+params=attn_filter
+```
+2. Specifying a 1/2 overlap PSD for the Bx and By sensors
 ```
 params=slide2;Bx,By
 ```
-2. Specify that DFT's are length 6144 and that we want a Hann window and a median of 3 filter
+3. Specify that DFT's are length 6144 and that we want a Hann window and a median of 3 filter
 ```
 params=--dftlen+6144;--window+hann;--median+3
 ```
 
-## Limitations and expansion
-This proposal is a basic definition that allows for the construction of user-interface
-GUI forms and does not address data source APIs in general.  In this definition the
-user description field is left to explain to the user much of what is expected of 
-the user.  For example there is no place to put default values, other then the
-description.
+## Limitations and Expansions
 
-It is also understood that some parameter lists currently in use in the *das2*
-ecosystem can not be defined by this specification.  The use of additional sub
-fields in addition to:
+It is understood that this proposal is a basic definition for constructing 
+user-interface GUI forms and does not address data source APIs in general.  It
+is also understood that some parameter lists currently in use in the *das2*
+ecosystem can not be defined by this specification.  
+
+Furthermore, like all das2 specifications, this proposal represents a minimal
+set of requirements.  Expansions are not restricted.  For example, the use of
+additional sub fields in addition the four defined here:
 >   *param_name* **|** *description* **|** *substitution_pattern*  **|** *value_constraint*
 
-is not constrained by this specification.  So long as both a particular *das2*
-server and an particular *das2* client understand expanded fields they are of course
-free to employ them.  Though in general servers and clients need not understand any
-expanded field sets in order to claim das2/v2.3 compliance.
+is not constrained, though clients and servers are free to ignore fields beyond
+the first four.  
 
-Also, the use of some other DSDF keyword instead of `param` and `paramSep` to 
-convey parameters is not restricted, though it does not count towards das2/v2.3
-compliance.
+Overall this specification leaves the user description field to do a fair bit of
+work.  It should explain the consequences of various input values and even define
+any defaults that exist if the parameter is not sent to the server at all.  Thus
+as an expansion, servers and clients could exchange structured description fields
+so long as these are human readable.
+
+Finally other keywords could be defined to carry additional structure parameter
+information, so long as a given das2 server and it's intended client understand
+the additional information and it does not conflict with this specification.
 
 ## Relationship to GUI controls
 
-GUI controls naturally suggest themselves for the set above, but for completeness they are
-listed below.
-* Flags: A reasonable GUI control would be a checkbox, one for each param
-* Value: A reasonable GUI control would be a text entry field
-* Constrained Values, option: A reasonable GUI control would be a radio-button set.
-* Constrained Values, set: A reasonable GUI control would be multiple check boxes, one for each set value.
-* Values Constrained, range: A reasonable GUI control would be a pair of text entry fields.
+GUI controls naturally suggest themselves for the set above, but for completeness
+a reasonable set is suggested below.  These are only suggestions as clients 
+know best their intended audience.
 
+* **Flag Params:** A checkbox
+* **Value Params:** A text entry field
+* **Constrained Value Params, option:** A radio-button set with 'none' as one of the options.
+* **Constrained Value Params, set:** Multiple check boxes, one for each set value.
+* **Constrained Value Params, range:** A pair of text entry fields
 
-
+According the das2 ICDs, the `params=` HTTP GET parameter is not required. That
+continues to be the case.  Thus all GUI controls would should start with empty 
+values, and none should required user input.
