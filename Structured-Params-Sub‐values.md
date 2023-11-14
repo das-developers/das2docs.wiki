@@ -29,8 +29,8 @@ other then these checks values have been pass through to readers unaltered. *
 ## Proposal
 In general, parameter value handling is a sophisticated thing, and would required
 a much more extensive value description paradigm than the one proposed below
-here.  For current server deployments the vast majority of sub-values fall
-into three categories.
+here.  Fortunately, for current server deployments the vast majority of sub-values
+fall into three categories.
 
 1. **Flags:** Sub-value presence or absences triggers a reader option.
 
@@ -38,32 +38,42 @@ into three categories.
    an expected string pattern.
 
 3. **Constrained Values:** Sub-value passes a user-value to the reader
-   and there are constraints on the sub-value.
+   and there are constraints on the user-value.
 
-This proposal covers only the case above, and for constrained sub-values only
-a sub-set only common constraints are considered.  
+This proposal covers only the three cases above, and for constrained
+sub-values, only common constraints are considered.  
 
-New definitions for supporting structured **params** sub-values are:
+The new definitions for supporting structured **params** sub-values are:
 
 1. The sub-value definitions are provide in the DSDF query, aka:
    ```
    ?server=dsdf&dataset=DATASET
    ```
-   response as defined in section 2.3 of the (das2.2.2-ICD)[https://github.com/das-developers/das2docs/blob/master/das2.2.2-ICD/das2.2.2-ICD.pdf] via the following keyword=value pair:
-   ```idl
-   param_NN = 'value'
+   response as defined in section 2.3 of the (das2.2.2-ICD)[https://github.com/das-developers/das2docs/blob/master/das2.2.2-ICD/das2.2.2-ICD.pdf].  In the DSDF query response they are identified
+  via the keyword **param**, which may be a list if more then one sub-value is
+  defined.
+   ```xml
+   [00]NNNNNN<server>
+     <properties 
+       ...
+       param_00="section1 | section2 | section3 | section4"
+       param_01="section1 | section2 | section3 | section4"
+       ...
+     />
+   </server>
    ```
-   Where *param* is the literal word param, and NN is an ASCII decimal value in the range 00 to 09.
+   Where *param* is the literal word param, and NN is an ASCII decimal
+   value in the range 00 to 09.
 
-2. Since sub-values must be combined into a single value in an HTTP GET
-   query, a field separator is needed.  Traditionally this has been any 
-   whitespace character.  However the DSDF response keyword:
-   ```idl
-   paramSep
+2. Since sub-values must be combined into a single value when transmitted
+   in an HTTP GET query, a field separator is needed.  Traditionally this
+   has been any  whitespace character.  However the DSDF response keyword:
+   ```xml
+   paramSep="value_separator_string"
    ```
    may be used to specify an alternate string.
 
-3. Sub-value definitions in the DSDF response are composed of 4 parts,
+3. Sub-value definitions in a DSDF response are composed of 4 parts,
    each separated via a pipe `|` character.  Since pipes are not allowed in
    reader command line values, this separator character will not conflict
    with legal value strings.  The general form is:
@@ -72,12 +82,12 @@ New definitions for supporting structured **params** sub-values are:
 
    where all of *description*, *substitution_pattern*, and *value_constraint* are optional.
 
-## Sub-value sections in a DSDF response
+## Sub-value section definition in a DSDF response
 
 The sections of a sub-value definition are expanded below.
 
 1. **param_name** - The only required section is the *param_name* which shall
-   not contain spaces and must consist of only the characters:
+   not contain spaces and must consist of the characters:
    * a-z
    * A-Z
    * All integers
@@ -100,10 +110,10 @@ The sections of a sub-value definition are expanded below.
 
    There are three recognized constraint types:
 
-   * **option:** - Provides a set of whitespace separated values and *one* of which that
+   * **option:** - Provides a set of white-space separated values and *one* of which that
      may be transmitted as the value.
 
-   * **set:** - Provides a set of whitespace separated values *any or all* of which my
+   * **set:** - Provides a set of white-space separated values *any or all* of which my
      my transmitted as the value.  The *first* element of the set is the flag separator
      itself.
 
@@ -113,11 +123,11 @@ The sections of a sub-value definition are expanded below.
      minimum to maximum
      ```
      where the word `to` is a literal and minimum and maximum provide the minimum
-     and maximum values of a 1-dimensional range.  This field is optional.
+     and maximum values of a 1-dimensional range. This field is optional.
 
 ## DSDF Examples
 
-Most data sources are defined by a simple file call a DSDF (DataSource/DataSet 
+Most data sources are defined by a simple file called a DSDF (DataSource/DataSet 
 Description Format).  DSDFs follow a limited set of the IDL language syntax,
 including it's line-continuation syntax.  The following examples demonstrate
 sub-value definitions in a DSDF file.
@@ -138,11 +148,11 @@ paramSep = ';'
 
 ## Transmission examples
 
-In order to fit into the existing das2 API, all optional parameters must be transmitted as
-a value of the single HTTP GET parameter: `params`.  Such complicated values are often 
-better understood via examples. 
+In order to fit into the existing das2 API, all sub-values must be transmitted together
+as the value of the HTTP GET parameter: `params`.  To relate sub-value definitions to
+`params=` values, translation examples are provided here.
 
-In the transmission examples below, the parameters are defined by these DSDF entries.
+Assuming a set of sub-values defined by these DSDF entries:
 ```idl
 param_00 = 'sensor | Output WBR data for sensor | @ | set: , Bx By Bz Ex Eu Ev Ew'
 
@@ -162,8 +172,9 @@ param_05 = 'attn_filter | Drop data points collected immediately after'+$
 
 paramSep = ';'
 ```
+example translations follow.
 
-1. Drop data collected after an attenuator setting change.
+1. Example: Drop data collected after an attenuator setting change.
 ```
 params=attn_filter
 ```
@@ -178,7 +189,7 @@ params=--dftlen+6144;--window+hann;--median+3
 ## Limitations and Expansions
 
 It is understood that this proposal is a basic definition for constructing 
-user-interface GUI forms and does not address data source APIs in general.  It
+simple GUI forms and does not address data source APIs in general.  It
 is also understood that some parameter lists currently in use in the *das2*
 ecosystem can not be defined by this specification.  
 
@@ -187,24 +198,24 @@ set of requirements.  Expansions are not restricted.  For example, the use of
 additional sub fields in addition the four defined here:
 >   *param_name* **|** *description* **|** *substitution_pattern*  **|** *value_constraint*
 
-is not constrained, though clients and servers are free to ignore fields beyond
+is permissible, though clients and servers are free to ignore fields beyond
 the first four.  
 
-Overall this specification leaves the user description field to do a fair bit of
+Overall this specification leaves the user *description* field to do a fair bit of
 work.  It needs to explain the consequences of various input values and even define
 any defaults that exist if the parameter is not sent to the server at all.  Thus
 as an expansion, servers and clients could exchange structured description fields
 so long as these are also human readable.
 
 Finally other keywords could be defined to carry additional structured sub-value
-information, so long as a given das2 server and it's intended client understand
-the additional information and it does not conflict with this specification.
+information, so long as these do not conflict with `param_XX` and `paramSep` as
+defined here.
 
 ## Relationship to GUI controls
 
-GUI controls naturally suggest themselves for the set above, but for completeness
-a reasonable set is suggested below.  These are only suggestions as clients 
-know best the needs of their intended audience.
+GUI controls naturally suggest themselves for the cases covered here, but for
+completeness a reasonable set is suggested below.  These are only suggestions
+as clients know best the needs of their intended audience.
 
 * **Flag Params:** A checkbox
 * **Value Params:** A text entry field
@@ -220,17 +231,19 @@ values, and none should required user input.
 
 In cases where a `param_XX` description does not comply with this specification,
 client programs should not attempt to create a complex GUI for the erroneous
-params.  Instead, a text display of the sub-value information from the DSDF
-should be provided as a label, along with some indication the param is not well
-formed, and then a text box so that the sub-value may still be entered.
-In these cases, a whitespace stripped version of the text from the box should be
-transmitted to the server as a sub-value.  Only this text is transmitted and
-is not decorated with `param_name=` or any other text.   The following example
-demonstrates this.
+sub-value definition.  Instead the following will suffice: 
 
-* The following sub-value description in the response is not valid, the
-  param_name field contains intermediate spaces, but users need to interact
-  with it somehow:
+1. a text display of the sub-value definition from the DSDF provided as a label
+2. some indication the sub-value is not well defined
+3. a text box so that a sub-value may still be entered
+
+When the dataset query is issue, a whitespace stripped version of the text from
+the box should be transmitted to the server as a sub-value.  Only this text is
+transmitted and is not decorated with `param_name=` or any other text.   The
+following example demonstrates fall-back sub-value handling.
+
+* The sub-value description below dose not follow this specification because
+  the param_name field contains intermediate spaces.
   ```xml
   [00]000088<stream>
     <properties
@@ -249,7 +262,7 @@ demonstrates this.
 
    ... other GUI Form controls ...
 
-   *param description not well-formed, contact
+   *This parameter description not well-formed, contact
     <tech.contact@uni.edu> for data source updates.
    ```
 * and the following would be transmitted in the `server=dataset` query:
