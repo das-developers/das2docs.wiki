@@ -233,7 +233,7 @@ following example demonstrates fall-back sub-value handling.
   ```
 * Here's a possible fall-back GUI for this sub-value:
   ```
-   Toggle the +4 V input line (default off)*
+   Toggle the +5 V input line (default off)*
    +--------------------------------+
    |on                              |
    +--------------------------------+
@@ -247,7 +247,7 @@ following example demonstrates fall-back sub-value handling.
   ```
   params=on
   ```
-  which is most likely not correct, and will trigger an email message
+  which is most likely not correct, and may trigger an email message
   to a technical contact, as it should.
 
 ## Limitations and expansions
