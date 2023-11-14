@@ -23,8 +23,8 @@ sub-values of the **params** keyword.  This proposal provide a simple structure
 for DSDF authors and das2 client programs to communicate the formation of 
 such GUIs and to transmit the desired user selections back to a server.
 
-*1) das2 servers still check values to guard against shell injection attacks,
-other then these checks values have been pass through to readers unaltered. *
+*[1] das2 servers still check values to guard against shell injection attacks,
+other then these checks values are passed through to readers unaltered. *
 
 ## Proposal
 In general, parameter value handling is a sophisticated thing, and would required
