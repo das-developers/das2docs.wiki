@@ -262,7 +262,7 @@ following example demonstrates fall-back sub-value handling.
 
    ... other GUI Form controls ...
 
-   *This parameter definition not well-formed, contact
+   *This parameter definition is not well-formed, contact
     <tech.contact@uni.edu> for data source updates.
    ```
 * and the following would be transmitted in the `server=dataset` query:
