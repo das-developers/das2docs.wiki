@@ -205,7 +205,7 @@ the first four.
 
 Overall this specification leaves the user *description* field to do a fair bit of
 work.  It needs to explain the consequences of various input values and even define
-any defaults that exist if the parameter is not sent to the server at all.  Thus
+any defaults that exist if the sub-value is not sent to the server at all.  Thus
 as an expansion, servers and clients could exchange structured *description* fields
 so long as these are also human readable.
 
