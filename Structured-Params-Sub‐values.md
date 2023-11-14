@@ -188,30 +188,6 @@ params=slide2;Bx,By
 ```
 params=--dftlen+6144;--window+hann;--median+3
 ```
-## Limitations and Expansions
-
-It is understood that this proposal is a basic definition for constructing 
-simple GUI forms and does not address data source APIs in general.  It
-is also understood that some parameter lists currently in use in the *das2*
-ecosystem can not be defined by this specification.  
-
-Furthermore, like all das2 specifications, this proposal represents a minimal
-set of requirements.  Expansions are not restricted.  For example, the use of
-additional sub fields in addition the four defined here:
->   *param_name* **|** *description* **|** *substitution_pattern*  **|** *value_constraint*
-
-is permissible, though clients and servers are free to ignore fields beyond
-the first four.  
-
-Overall this specification leaves the user *description* field to do a fair bit of
-work.  It needs to explain the consequences of various input values and even define
-any defaults that exist if the sub-value is not sent to the server at all.  Thus
-as an expansion, servers and clients could exchange structured *description* fields
-so long as these are also human readable.
-
-Finally other keywords could be defined to carry additional structured sub-value
-information, so long as these do not conflict with `param_XX` and `paramSep` as
-defined here.
 
 ## Relationship to GUI controls
 
@@ -221,7 +197,7 @@ as clients know best the needs of their intended audience.
 
 * **Flag Params:** A checkbox
 * **Value Params:** A text entry field
-* **Constrained Value Params, option:** A radio-button set with 'none' as one of the options.
+* **Constrained Value Params, option:** A drop list with 'none' as one of the entries.
 * **Constrained Value Params, set:** Multiple check boxes, one for each value.
 * **Constrained Value Params, range:** A pair of text entry fields
 
@@ -273,3 +249,28 @@ following example demonstrates fall-back sub-value handling.
   ```
   which is most likely not correct, and will trigger an email message
   to a technical contact, as it should.
+
+## Limitations and expansions
+
+It is understood that this proposal is a basic definition for constructing 
+simple GUI forms and does not address data source APIs in general.  It
+is also understood that some parameter lists currently in use in the *das2*
+ecosystem can not be defined by this specification.  
+
+Furthermore, like all das2 specifications, this proposal represents a minimal
+set of requirements.  Expansions are not restricted.  For example, the use of
+additional sub fields in addition the four defined here:
+>   *param_name* **|** *description* **|** *substitution_pattern*  **|** *value_constraint*
+
+is permissible, though clients and servers are free to ignore fields beyond
+the first four.  
+
+Overall this specification leaves the user *description* field to do a fair bit of
+work.  It needs to explain the consequences of various input values and even define
+any defaults that exist if the sub-value is not sent to the server at all.  Thus
+as an expansion, servers and clients could exchange structured *description* fields
+so long as these are also human readable.
+
+Finally other keywords could be defined to carry additional structured sub-value
+information, so long as these do not conflict with `param_XX` and `paramSep` as
+defined here.
