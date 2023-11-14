@@ -134,15 +134,16 @@ including it's line-continuation syntax.  The following examples demonstrate
 sub-value definitions in a DSDF file.
 
 ```idl
-param_00 = 'Bx'                                        ; Case 1, without description
-param_00 = 'Bx | Output only search coil X axis data'  ; Case 1, with a description
+param_00 = 'Bx'                                        ; Boolean flag
+param_00 = 'Bx | Output only search coil X axis data'  ; Boolean flag with description
 
-param_01 = 'fft_len | Time points in each DFT | --dftlen @' ; Case 2, with a description
-param_01 = 'fft_len | | --dftlen @'                         ; Case 2, without description
+param_01 = 'fft_len | Time points in each DFT | --dftlen @'    ; User value without constraints
+param_01 = 'fft_len | | --dftlen @'                            ; Same, but no label
+param_01 = 'fft_len | Time points in each DFT | --dftlen @ '+$ ; now with a constraint
+           '| range: 128 to 6144'  
 
-param_02 = 'fft_len | Time points in each DFT | --dftlen @ | range: 128 to 6144'  ; Case 3 range
-
-param_00 = 'sensor | Output WBR data for sensor | @ | set: , Bx By Bz Ex Eu Ev Ew'  ; Case 3 enumeration
+param_02 = 'sensor | Output WBR data for sensor | @ '+$   ; Set of flags, with 
+           '| set: , Bx By Bz Ex Eu Ev Ew'                ; sub-sub separator
 
 paramSep = ';'
 ```
