@@ -20,8 +20,8 @@ configuration data, though as readers become more sophisticated, a simple
 Autoplot can prove daunting to end users.  In order to alleviate
 this problem, clients need to be able provide common GUI's controls for the
 sub-values of the **params** keyword.  This proposal provides a simple structure
-for DSDF authors and das2 client programs to communicate the formation of 
-such GUIs and to transmit user selections back to a server.
+for DSDF authors to communicate the formation of such GUIs and for das2 clients
+to transmit user selections back to a server.
 
 *[1\] das2 servers still check values to guard against shell injection attacks,
 other then these checks values are passed through to readers unaltered.*
