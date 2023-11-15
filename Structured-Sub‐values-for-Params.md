@@ -222,9 +222,9 @@ as clients know best the needs of their intended audience.
   with 'none' as one of the entries.
 
 * **pattern** `name | label | output | set:` - A multi-select drop list, or
-   multiple check boxes, one for each set element.
+   multiple check boxes, one for each element of the set.
 
-* **pattern** `name | label | output | range:` - A pair of text entry fields
+* **pattern** `name | label | output | range:` - A text entry field
   with optional input validation according to the apparent data type of the
   range bounds.
 
