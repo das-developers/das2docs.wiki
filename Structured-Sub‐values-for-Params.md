@@ -137,7 +137,7 @@ The sections of a sub-value definition are expanded below.
      ```
      which provides a 1-dimensional range. The *inclusive_lower_bound* is the 
      smallest possible value that is in the range.  The *exclusive_upper_bound*
-     is the smallest possible value that is above the range.  No type specifier
+     is the smallest possible value that is **above** the range.  No type specifier
      is provided for the range, thus clients are left to infer valid types from
      the range boundary values.
 
