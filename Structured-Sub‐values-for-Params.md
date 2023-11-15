@@ -113,8 +113,8 @@ The sections of a sub-value definition are expanded below.
    `@` in the output rule are changed to `512` and all other text in the
    output rule, after it is edge-white-space stripped, is transmitted as-is.
 
-   This field is optional if there is no *constraint*.  If not provided,
-   the **name** is transmitted aa the output.
+   This field is optional if there is no *constraint*.  If this section is
+   empty or not provided, then the **name** is transmitted as the output.
 
 4. **constraint** - This optional field is used to constrain the set of legal
    values that should be transmitted back to the server. It consists of two
