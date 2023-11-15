@@ -127,9 +127,11 @@ The sections of a sub-value definition are expanded below.
      may be transmitted as the value.
 
    * **set:** Provides a set of white-space separated values *any or all* of which my
-     may be transmitted as the sub-value.  The *first* element of the set is the flag
-     separator itself.  The flag separator can not be a space, and must not conflict
-     with the value of the `paramSep` keyword in the DSDF response.
+     may be transmitted as the sub-value.  The *first* element of the set is the element
+     separator itself.  When multiple elements of a set are used as the value, the
+     element separator must occur between each one.  The element separator can not
+     be a space, and must not conflict with the value of the `paramSep` keyword in
+     the DSDF response.
 
    * **range:** Provides a continuous range of values in the form: 
      ```
