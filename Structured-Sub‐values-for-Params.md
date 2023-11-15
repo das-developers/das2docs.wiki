@@ -222,11 +222,11 @@ as clients know best the needs of their intended audience.
   with 'none' as one of the entries.
 
 * **pattern** `name | label | output | set:` - A multi-select drop list, or
-   multiple check boxes, one for each value.
+   multiple check boxes, one for each set element.
 
 * **pattern** `name | label | output | range:` - A pair of text entry fields
-  with optional input validation according to the data type of the range
-  bounds.
+  with optional input validation according to the apparent data type of the
+  range bounds.
 
 According the das2 ICDs, the `params=` HTTP GET parameter is not required. That
 continues to be the case.  Thus all GUI controls should start with empty 
