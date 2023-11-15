@@ -291,7 +291,7 @@ additional sections in addition the four defined here:
 is permissible, though clients and servers are free to ignore sections beyond
 the first four.  
 
-Overall this specification requires the user *label* field to do a fair bit of
+Overall this specification requires the *label* field to do a fair bit of
 work.  It needs to explain the consequences of various input values and even define
 any defaults that exist if the sub-value is not sent to the server at all.  Thus,
 as an expansion, servers and clients could exchange structured *label* fields
