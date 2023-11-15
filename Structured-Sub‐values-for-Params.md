@@ -259,17 +259,17 @@ The following example demonstrates fall-back sub-value handling.
 * Here's a possible fall-back GUI for this sub-value, assuming the user typed
   a value of `on`:
   ```
-  +-----------------------------------------------------------+
-  |  (Toggle the +5 V input line | default off)*              |
-  |        +--------------------------+                       |
-  |        | on                       |                       |
-  |        +--------------------------+                       |
-  |                                                           |
-  |  ... other GUI Form controls ...                          |
-  |                                                           |
-  | *This parameter definitions is not well-formed, contact   |
-  | <tech.contact@uni.edu> for data source updates.           |
-  +-----------------------------------------------------------+
+  +---------------------------------------------------------+
+  |  Toggle the +5 V input line | default off*              |
+  |  +--------------------------------------+               |
+  |  | on                                   |               |
+  |  +--------------------------------------+               |
+  |                                                         |
+  |  ... other GUI Form controls ...                        |
+  |                                                         |
+  | *This parameter definition is not well-formed, contact  |
+  | <tech.contact@uni.edu> for data source updates.         |
+  +---------------------------------------------------------+
   ```
 * and the following would be transmitted in the `server=dataset` query:
   ```
