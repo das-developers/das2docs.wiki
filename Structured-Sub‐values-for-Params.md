@@ -1,6 +1,7 @@
 *A DSDF Enhancement Proposal: Structured Parameters*
 
 *2023-11-14 Revision incorporates feed-back from [@jbfaden](https://github.com/jbfaden)*
+*2023-11-17 Revision incorporates further feed-back from [@jbfaden](https://github.com/jbfaden)*
 
 ## Context
 
@@ -84,6 +85,13 @@ New definitions for supporting structured **params** sub-values follow.
    name | label | output | constraint
    ```
    where all of *label*, *output*, and *constraint* are optional.
+
+4. After any applicable user interaction, selected sub-values are:
+   * joined, *in any order*, using the sub-value separator
+   * Set as the value for the HTTP GET parameter named `params`
+   
+   After these two actions, the normal process for sending the data request
+   continues, including URL encoding and addition to the HTTP request headers.
 
 ## Sub-value definition sections
 
@@ -206,6 +214,16 @@ params=slide2;Bx,By
 ```
 params=--dftlen+6144;--window+hann;--median+3
 ```
+4. Example: Order independent.  This params value should produce the same 
+output as the previous example:
+```
+params=--window+hann;--median+3;--dftlen+6144
+```
+5. Example: Extra separators have no effect.  This value should product the
+same server output as the previous example:
+```
+params=;;;;--window+hann;--median+3;;;;--dftlen+6144;;;;;;;;;;;;;;;;;;;;;
+```
 
 ## Relationship to GUI controls
 
@@ -283,7 +301,7 @@ The following example demonstrates fall-back sub-value handling.
 It is understood that this proposal is a basic definition for constructing 
 simple GUI forms and does not address data source APIs in general. It is
 also understood that some parameter lists currently in use in the *das2*
-ecosystem may not be definable by this specification.  
+ecosystem may not be definable by this specification.
 
 Furthermore, like all das2 specifications, this proposal represents a minimal
 set of requirements.  Expansions are not restricted.  For example, the use of
