@@ -1,6 +1,7 @@
 *A DSDF Enhancement Proposal: Structured Parameters*
 
 *2023-11-14 Revision incorporates feed-back from [@jbfaden](https://github.com/jbfaden)*
+
 *2023-11-17 Revision incorporates further feed-back from [@jbfaden](https://github.com/jbfaden)*
 
 ## Context
