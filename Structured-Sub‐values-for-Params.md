@@ -1,8 +1,10 @@
-*A DSDF Enhancement Proposal: Structured Parameters*
+*A DSDF Enhancement: Structured Params*
 
 *2023-11-14 Revision incorporates feed-back from [@jbfaden](https://github.com/jbfaden)*
 
 *2023-11-17 Revision incorporates further feed-back from [@jbfaden](https://github.com/jbfaden)*
+
+*2026-03-15 Change 'proposal' to 'specification'; Edit for readability; Assert that all current data sources are handled*
 
 ## Context
 
@@ -23,30 +25,32 @@ configuration data, though as readers become more sophisticated, a simple
 "fill in the blank" style parameters field in das2 client programs such as
 Autoplot can prove daunting to end users.  In order to alleviate
 this problem, clients need to be able provide common GUI's controls for the
-sub-values of the **params** keyword.  This proposal provides a simple structure
+sub-values of the **params** keyword.  This specification provides a simple structure
 for DSDF authors to communicate the formation of such GUIs and for das2 clients
 to transmit user selections back to a server.
 
 *[1\] das2 servers still check values to guard against shell injection attacks.
 Other then these checks, values are passed through to readers unaltered.*
 
-## Proposal
+## Scope
 In general, parameter value handling is a sophisticated thing, and would required
-a much more extensive value definition paradigm than the one proposed
+a much more extensive value definition paradigm than the one defined
 here.  Fortunately, for current server deployments the vast majority of sub-values
 fall into three categories.
 
-1. **A Flag:** Sub-value presence or absences triggers a reader option.
+1. **A Flag:** Presence or absences of a token triggers a reader option.
 
-2. **A Value:** Sub-value passes a user-entered value to the reader.
+2. **A Value:** A user-entered value is passed to the reader.
 
-3. **A Constrained Value:** Sub-value passes a user-value to the reader
-   and there are constraints on the user-value.
+3. **A Constrained Value:** A user-entered value is passed to the reader 
+   and there are constraints on the value.
 
-This proposal covers only the three cases above, and for constrained user values,
-only common constraints are considered.  
+This specification covers only the three cases above. To further narrow the
+scope, only common constraints are considered, so regex patterns for
+constraints are not part of the spec.
 
-New definitions for supporting structured **params** sub-values follow.
+New definitions for supporting structured sub-values fro the **params** 
+key-word follow.
 
 1. Sub-value definitions are provide to clients via DSDF queries, aka:
    ```
@@ -60,8 +64,8 @@ New definitions for supporting structured **params** sub-values follow.
    [00]NNNNNN<server>
      <properties 
        ...
-       param_00="name0 | label0 | output0 | constraint0"
-       param_01="name1 | label1 | output1 | constraint1"
+       param_00="token0 | label0 | output0 | constraint0"
+       param_01="token1 | label1 | output1 | constraint1"
        ...
      />
    </server>
@@ -79,17 +83,17 @@ New definitions for supporting structured **params** sub-values follow.
    may be used to specify an alternate string.
 
 3. Sub-value definitions in a DSDF response are composed of 1 to 4 parts,
-   each separated via a pipe `|` character.  Since pipes are not allowed in
-   reader command line values, this separator will not conflict with 
-   value strings.  The general form is:
+   each separated via a pipe `|` character.  Since the server doesn't allow
+   pipe characters in the value of the `params` HTTP keyword, this separator
+   will not conflict with any output.  The general form is:
    ```
-   name | label | output | constraint
+   token | label | output | constraint
    ```
-   where all of *label*, *output*, and *constraint* are optional.
+   where **all** of *label*, *output*, and *constraint* are optional.
 
 4. After any applicable user interaction, selected sub-values are:
-   * joined, *in any order*, using the sub-value separator
-   * Set as the value for the HTTP GET parameter named `params`
+   * joined, *in any order*, using the `paramSep` or by a space if `paramSep` is absent.
+   * Transmitted as the value for the HTTP GET parameter named `params`
    
    After these two actions, the normal process for sending the data request
    continues, including URL encoding and addition to the HTTP request headers.
@@ -98,20 +102,20 @@ New definitions for supporting structured **params** sub-values follow.
 
 The sections of a sub-value definition are expanded below.
 
-1. **name** - The only required section is the sub-value *name* which
+1. **token** - The only required section is the sub-value *token* which
    shall not contain spaces and must consist of the characters:
    * a-z
    * A-Z
    * All integers
    * The characters: `.`, `_`, `-`, `+`, `:`
-   This mostly a useful token to represent the sub-value.  The **name** itself is
+   This mostly a useful a name for the sub-value.  The **token** itself is
    only transmitted to the server if there is no *output* rule.
 
 2. **label** - A human readable label for user interfaces.  This field
    may contain most any alpha-numeric, or symbol UTF-8 characters as well as
    spaces and punctuation, but not a pipe `|`.
 
-   Two pipe characters `| |` with no intervening non-white-space text may be
+   Two pipe characters `| |` with option intervening white-space may be
    used to skip the label, though skipping labels is not recommended.
 
    The character combination `\n` may be used to represent a line break for
@@ -123,10 +127,10 @@ The sections of a sub-value definition are expanded below.
    at (`@`) character in the output rule.  To be more specific, if a the
    user entered the value `512` for a sub-value then all occurrences of
    `@` in the output rule are changed to `512` and all other text in the
-   output rule, after it is edge-white-space stripped, is transmitted as-is.
+   output rule, after it is white-space trimmed, is transmitted as-is.
 
    This field is optional if there is no *constraint*.  If this section is
-   empty or not provided, then the **name** is transmitted as the output.
+   empty or not provided, then the **token** is transmitted as the output.
 
 4. **constraint** - This optional field is used to constrain the set of legal
    values that should be transmitted back to the server. It consists of two
@@ -141,9 +145,14 @@ The sections of a sub-value definition are expanded below.
    * **set:** Provides a set of white-space separated values *any or all* of which my
      may be transmitted as the sub-value.  The *first* element of the set is the element
      separator itself.  When multiple elements of a set are used as the value, the
-     element separator must occur between each one.  The element separator can not
-     be a space, and must not conflict with the value of the `paramSep` keyword in
-     the DSDF response.
+     element separator must occur between each one.  Two special element separator
+     escapes are provided:
+        1. `NONE` - There are no separator characters between values
+        2. `SPACE` - There is one space character between values.  
+     
+     Using a space separator for a sub-value requires that the global `paramSep` is
+     provided, otherwise parsers will confuse the value separator from the sub-value
+     separator.
 
    * **range:** Provides a continuous range of values in the form: 
      ```
@@ -172,7 +181,7 @@ param_01 = 'fft_len | Time points in each DFT | --dftlen @ '+$ ; now with a cons
            '| range: 128 6144'  
 
 param_02 = 'sensor | Output WBR data for sensor | @ '+$   ; Set of boolean flags, with 
-           '| set: , Bx By Bz Ex Eu Ev Ew'                ; sub-separator
+           '| set: , Bx By Bz Ex Eu Ev Ew'                ; sub-separator of `,`
 
 paramSep = ';'
 ```
@@ -206,7 +215,7 @@ paramSep = ';'
 ```
 example translations follow.
 
-1. Example: Drop data collected after an attenuator setting change.
+1. Example: Drop data collected immediately after a hardware attenuator changes.
 ```
 params=attn_filter
 ```
@@ -223,8 +232,8 @@ output as the previous example:
 ```
 params=--window+hann;--median+3;--dftlen+6144
 ```
-5. Example: Extra separators have no effect.  This value should product the
-same server output as the previous example:
+5. Example: This value should produce the same server output as the previous 
+   example, extra separators have no effect:
 ```
 params=;;;;--window+hann;--median+3;;;;--dftlen+6144;;;;;;;;;;;;;;;;;;;;;
 ```
@@ -233,24 +242,24 @@ params=;;;;--window+hann;--median+3;;;;--dftlen+6144;;;;;;;;;;;;;;;;;;;;;
 
 GUI controls naturally suggest themselves for the cases covered here, but for
 completeness a reasonable set is suggested below.  These are only suggestions
-as clients know best the needs of their intended audience.
+as clients know their audience best.
 
-* **pattern** `name | label` - A checkbox
+* **pattern** `token | label` - A checkbox
 
-* **pattern** `name | label | output` - A text entry field *if* the output is
-  variable, aka it contains a `@`, otherwise a checkbox
+* **pattern** `token | label | output` - A text entry field *if* the output is
+  user entered data, aka it contains a `@`, otherwise a checkbox
 
-* **pattern** `name | label | output | option:` - A single select drop list
-  with 'none' as one of the entries.
+* **pattern** `token | label | output | option:` - A single select drop list
+  with 'token' as one of the entries to indicate 'no-value'.
 
-* **pattern** `name | label | output | set:` - A multi-select drop list, or
+* **pattern** `token | label | output | set:` - A multi-select drop list, or
    multiple check boxes, one for each element of the set.
 
-* **pattern** `name | label | output | range:` - A text entry field
+* **pattern** `token | label | output | range:` - A text entry field
   with optional input validation according to the apparent data type of the
   range bounds.
 
-According the das2 ICDs, the `params=` HTTP GET parameter is not required. That
+According the das2 ICD, the `params=` HTTP GET parameter is not required. That
 continues to be the case.  Thus all GUI controls should start with empty 
 values and must be returnable to empty values even after some value has been
 provided by the user.
@@ -262,13 +271,13 @@ client programs should not attempt to create a complex GUI for erroneous
 sub-value definitions.  Instead treat the sub-value as if it were a generic
 text entry of the form:
 ```
-    name | label | @
+    token | label | @
 ```
 But use the *entire definition* as the label for the corresponding GUI control. 
 The following example demonstrates fall-back sub-value handling.
 
 * The sub-value definition below does not follow this specification because
-  the *name* field contains intermediate spaces.
+  the *token* field contains intermediate spaces.
   ```xml
   [00]000088<stream>
     <properties
@@ -302,15 +311,14 @@ The following example demonstrates fall-back sub-value handling.
 
 ## Limitations and expansions
 
-It is understood that this proposal is a basic definition for constructing 
-simple GUI forms and does not address data source APIs in general. It is
-also understood that some parameter lists currently in use in the *das2*
-ecosystem may not be definable by this specification.
+It is understood that this specification is a basic definition for constructing 
+simple GUI forms and does not address data source APIs in general. It does however
+cover all known das2 readers in use as of Spring 2026. 
 
-Furthermore, like all das2 specifications, this proposal represents a minimal
+Furthermore, like all das2 specifications, this specification represents a minimal
 set of requirements.  Expansions are not restricted.  For example, the use of
 additional sections in addition the four defined here:
->   *name* **|** *label* **|** *output*  **|** *constraint*
+>   *token* **|** *label* **|** *output*  **|** *constraint*
 
 is permissible, though clients and servers are free to ignore sections beyond
 the first four.  
@@ -321,6 +329,6 @@ any defaults that exist if the sub-value is not sent to the server at all.  Thus
 as an expansion, servers and clients could exchange structured *label* fields
 so long as these are also human readable.
 
-Finally other keywords could be defined to carry additional structured sub-value
+Finally, other keywords could be defined to carry additional structured sub-value
 information, so long as these do not conflict with `param_XX` and `paramSep` as
 defined here.
