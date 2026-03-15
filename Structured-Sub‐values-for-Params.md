@@ -114,7 +114,7 @@ The sections of a sub-value definition are expanded below.
    Two pipe characters `| |` with no intervening non-white-space text may be
    used to skip the label, though skipping labels is not recommended.
 
-   The character combination `\n` maybe used to represent a line break for
+   The character combination `\n` may be used to represent a line break for
    especially long labels.
 
 3. **output** - A rule to define the text to transmit to the server for
